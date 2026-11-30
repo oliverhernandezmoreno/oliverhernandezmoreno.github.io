@@ -37,7 +37,14 @@ The static website is generated in `dist/`.
 
 If your GitHub username is not `oliverhernandezmoreno`, update `site` in `astro.config.mjs`, the repository name, and the URLs in this README before deployment.
 
-## 5. Personalize before publishing
+## 5. Portfolio content and CVs
+
+- Edit the bilingual portfolio content in `src/components/Portfolio.astro`.
+- Adjust technology expertise levels in `src/data/technology.ts`; the levels are intentionally conservative and evidence-led.
+- The Spanish and English CVs are downloadable, printable HTML files in `public/cv/`. Use **Print / Save as PDF** in a browser to export a PDF.
+- The profile image is served from `public/images/profile.jpg`.
+
+## 6. Personalize before publishing
 
 Review `src/components/Portfolio.astro` and update:
 
@@ -48,15 +55,20 @@ Review `src/components/Portfolio.astro` and update:
 
 Only link repositories that are public and safe to share. Do not publish credentials, API keys, client data, private source code or confidential architecture details.
 
-## 6. Structure
+## 7. Structure
 
 ```text
 src/
   components/Portfolio.astro   # Spanish and English portfolio content
+  data/technology.ts           # Technology groups and editable expertise levels
   layouts/BaseLayout.astro     # Shared HTML layout and metadata
   pages/index.astro            # Spanish home page
   pages/en/index.astro         # English home page
   styles/global.css            # Responsive premium visual system
 public/favicon.svg
+public/images/profile.jpg
+public/cv/                    # Downloadable ES/EN print-ready CVs
+public/robots.txt
+public/sitemap.xml
 .github/workflows/deploy.yml  # Automatic GitHub Pages deployment
 ```

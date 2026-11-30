@@ -1,6 +1,16 @@
 ---
 import '../styles/global.css';
 const { title, description, lang = 'es' } = Astro.props;
+const canonical = lang === 'en' ? 'https://oliverhernandezmoreno.github.io/en/' : 'https://oliverhernandezmoreno.github.io/';
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Oliver Hernández',
+  url: 'https://oliverhernandezmoreno.github.io/',
+  image: 'https://oliverhernandezmoreno.github.io/images/profile.jpg',
+  jobTitle: 'Product Owner, Senior Business Analyst and Technology Leader',
+  sameAs: ['https://www.linkedin.com/in/oliverhernandezmoreno/', 'https://github.com/oliverhernandezmoreno'],
+};
 ---
 <!doctype html>
 <html lang={lang}>
@@ -9,8 +19,24 @@ const { title, description, lang = 'es' } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0b1116" />
     <meta name="description" content={description} />
+    <meta name="author" content="Oliver Hernández" />
+    <meta name="keywords" content="Product Owner, Senior Business Analyst, Technical Leader, Backend Architect, DevOps, AI Solutions Architect, Digital Transformation" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Oliver Hernández · Portfolio" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content="https://oliverhernandezmoreno.github.io/images/profile.jpg" />
+    <meta property="og:image:alt" content={lang === 'en' ? 'Portrait of Oliver Hernández' : 'Retrato de Oliver Hernández'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es" href="https://oliverhernandezmoreno.github.io/" />
+    <link rel="alternate" hreflang="en" href="https://oliverhernandezmoreno.github.io/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://oliverhernandezmoreno.github.io/" />
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body><slot /></body>
 </html>

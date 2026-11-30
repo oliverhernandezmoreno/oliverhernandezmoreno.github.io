@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oliverhernandezmoreno.github.io/sitemap.xml
